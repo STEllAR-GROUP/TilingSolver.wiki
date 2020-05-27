@@ -28,7 +28,15 @@ That's it! You have successfully constructed a Problem object
 
 ### Step 1.1 Random Program Generation
 
-TODO - Write this section
+Using the random program generation code is fairly simple. There are three optional arguments, the seed, the number of expressions (lines) desired, and the number of initial variables. The seed is for ensuring the problem can be regenerated if desired. The number of expressions, and initial variables are supplied in case a certain program length or width (number of independent expressions that can be executed simultaneously) is desired.
+
+Let's look at an example. First we generate the problem, and the list of inputs to the problem. The latter could eventually be generated from the dependencies implicit in the problem, but that functionality has not yet been implemented. This is simple, with the generate_random_problem method from util_test.
+
+problem, inputs = generate_random_problem(seed, num_expressions=num_expressions, num_input_vars=num_input_vars)
+
+If we want to print the program, we can run generate_entire_program, which will insert both matrix creation statements, and the rest of the program.
+
+print(generate_entire_program(inputs, problem))
 
 ## Step 2: Testing using Solve methods
 
